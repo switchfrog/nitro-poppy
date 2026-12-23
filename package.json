@@ -1,0 +1,74 @@
+{
+  "name": "nitro-poppy",
+  "version": "0.1.0",
+  "description": "Nitro module and h3 middleware for Personal Agent Protocol (Poppy 1.0) discovery and RFC 9728 OAuth metadata",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "author": "Switchfrog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/nitro-poppy.git"
+  },
+  "keywords": [
+    "nitro",
+    "h3",
+    "poppy",
+    "personal-agent-protocol",
+    "middleware",
+    "rfc9728",
+    "mcp",
+    "well-known",
+    "oauth"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts src/runtime.ts --format esm,cjs --dts --clean",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.spec.ts",
+    "check:package": "npm run build && node scripts/check-package.ts"
+  },
+  "dependencies": {
+    "poppy-core": "^0.1.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@types/node": "26.6.12",
+    "h3": "1.15.11",
+    "miniflare": "5.20261217.1",
+    "nitro": "3.0.261221-rc",
+    "nitropack": "2.14.0",
+    "poppy-conformance": "0.1.0",
+    "publint": "0.3.25",
+    "rolldown": "1.5.1",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2"
+  },
+  "homepage": "https://github.com/switchfrog/nitro-poppy#readme",
+  "bugs": "https://github.com/switchfrog/nitro-poppy/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

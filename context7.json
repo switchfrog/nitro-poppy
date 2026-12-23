@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "nitro-poppy",
+  "description": "Serve Poppy 1.0 discovery and RFC 9728 OAuth metadata from Nitro 2, Nitro 3 RC, and standalone h3.",
+  "excludeFolders": [".github", "dist", "node_modules", "scripts", "tests"],
+  "excludeFiles": ["LICENSE", "index.ts", "runtime.ts", "package-lock.json"],
+  "rules": [
+    "Register poppyModule(options) in nitro.config.ts on a server preset with satisfies PoppyOptions, and never put secrets in PoppyOptions.",
+    "In Nuxt apps, use nuxt-poppy instead of nitro-poppy; installing both lets nitro-poppy shadow nuxt-poppy routes and bypass NUXT_POPPY_ENABLED and NUXT_POPPY_HOSTS.",
+    "For manual middleware or h3 v1, wrap poppy(options) in defineEventHandler() ahead of auth and session cookies; on h3 v2, pass poppy(options) directly to app.use().",
+    "Allowlist exact public hosts without https:// or :443, and do not match /.well-known/** with global routeRules redirect or proxy entries."
+  ]
+}
